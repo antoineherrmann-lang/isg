@@ -129,6 +129,53 @@ html[data-bg=noir]{--bg1:#02050a;--bg2:#010307;--bg3:#000;--glow:rgba(20,60,120,
 #stage{position:absolute;top:0;right:0;bottom:0;left:0;touch-action:none}
 #gl{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
 #labels{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden}
+/* ---------- baseline sur le globe ---------- */
+#base{position:absolute;left:var(--bx,6%);top:var(--by,16%);z-index:4;pointer-events:none;max-width:86%;transform:translate(var(--btx,0%),var(--bty,0%));text-align:var(--bal,left);visibility:hidden}
+#base.vis{visibility:visible}
+#baseTxt{display:block;font-family:var(--f-title);font-weight:700;font-size:var(--bsz,calc(32 * var(--px)));line-height:1.15;letter-spacing:var(--bls,.02em);color:var(--bco,#fff);opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .9s ease;will-change:opacity,transform}
+#base[data-font=text] #baseTxt{font-family:var(--f-text);font-weight:500}
+#base[data-case=up] #baseTxt{text-transform:uppercase}
+#base[data-shadow=on] #baseTxt{text-shadow:0 calc(2 * var(--px)) calc(14 * var(--px)) rgba(0,20,50,.55)}
+#base[data-anim=rise] #baseTxt{transform:translateY(calc(18 * var(--px)))}
+#base[data-anim=blur] #baseTxt{filter:blur(calc(10 * var(--px)))}
+#base[data-anim=zoom] #baseTxt{transform:scale(.92)}
+#base.show #baseTxt{opacity:var(--bop,1);transform:none;filter:none}
+body.vplay #base{visibility:hidden}
+
+/* ---------- bulle d’aperçu (visite des villes) ---------- */
+#tip{position:absolute;left:0;top:0;z-index:5;visibility:hidden;pointer-events:none;will-change:transform}
+#tip.vis{visibility:visible}
+#tip.on{pointer-events:auto}
+.tipin{position:relative;width:calc(310 * var(--px));padding:calc(14 * var(--px)) calc(14 * var(--px)) calc(12 * var(--px));border-radius:calc(24 * var(--px));background:rgba(7,36,72,.8);border:calc(1 * var(--px)) solid rgba(255,255,255,.3);box-shadow:0 calc(18 * var(--px)) calc(44 * var(--px)) rgba(0,10,30,.5),inset 0 calc(1 * var(--px)) 0 rgba(255,255,255,.3);
+  opacity:0;transform:scale(.5) translateY(calc(10 * var(--px)));transform-origin:var(--tox,0%) var(--toy,50%);transition:opacity .28s ease,transform .3s ease-in;-webkit-tap-highlight-color:transparent}
+html.fxfull .tipin{-webkit-backdrop-filter:blur(calc(18 * var(--px))) saturate(1.3);backdrop-filter:blur(calc(18 * var(--px))) saturate(1.3);background:rgba(7,36,72,.62)}
+#tip.on .tipin{opacity:1;transform:none;transition:opacity .35s ease,transform .62s cubic-bezier(.2,1.45,.35,1)}
+.tipin:after{content:"";position:absolute;top:var(--ty,50%);width:calc(22 * var(--px));height:calc(22 * var(--px));margin-top:calc(-11 * var(--px));background:inherit;border:calc(1 * var(--px)) solid rgba(255,255,255,.3);-webkit-transform:rotate(45deg);transform:rotate(45deg);border-radius:calc(4 * var(--px))}
+#tip.r .tipin:after{left:calc(-11 * var(--px));border-right:0;border-top:0}
+#tip.l .tipin:after{right:calc(-11 * var(--px));border-left:0;border-bottom:0}
+html.fxfull .tipin:after{background:rgba(7,36,72,.8)}
+.tiph{display:flex;align-items:baseline;margin:0 calc(4 * var(--px)) calc(10 * var(--px));white-space:nowrap}
+.tiph b{font-family:var(--f-title);font-weight:700;font-size:calc(22 * var(--px));color:#fff;overflow:hidden;text-overflow:ellipsis}
+.tiph span{margin-left:calc(10 * var(--px));font-size:calc(15 * var(--px));color:rgba(255,255,255,.65);overflow:hidden;text-overflow:ellipsis}
+.tipg{position:relative;height:calc(170 * var(--px));border-radius:calc(16 * var(--px));overflow:hidden}
+.tipg i{position:absolute;display:block;border:calc(2 * var(--px)) solid transparent;background-clip:padding-box;background-size:cover;background-position:center;background-color:rgba(255,255,255,.08);opacity:0;transform:scale(1.12);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+#tip.on .tipg i{opacity:1;transform:none}
+#tip.on .tipg i:nth-child(1){transition-delay:.22s}
+#tip.on .tipg i:nth-child(2){transition-delay:.34s}
+#tip.on .tipg i:nth-child(3){transition-delay:.46s}
+#tip.on .tipg i:nth-child(4){transition-delay:.58s}
+.tipg.n1 i{left:0;top:0;width:100%;height:100%}
+.tipg.n2 i:nth-child(1){left:0;top:0;width:50%;height:100%}.tipg.n2 i:nth-child(2){left:50%;top:0;width:50%;height:100%}
+.tipg.n3 i:nth-child(1){left:0;top:0;width:60%;height:100%}.tipg.n3 i:nth-child(2){left:60%;top:0;width:40%;height:50%}.tipg.n3 i:nth-child(3){left:60%;top:50%;width:40%;height:50%}
+.tipg.n4 i:nth-child(1){left:0;top:0;width:50%;height:50%}.tipg.n4 i:nth-child(2){left:50%;top:0;width:50%;height:50%}.tipg.n4 i:nth-child(3){left:0;top:50%;width:50%;height:50%}.tipg.n4 i:nth-child(4){left:50%;top:50%;width:50%;height:50%}
+.tipf{margin:calc(10 * var(--px)) calc(4 * var(--px)) 0;font-size:calc(15 * var(--px));font-weight:600;color:var(--sky,#3fc0f0)}
+.tipf i{font-style:normal;margin-left:calc(4 * var(--px));display:inline-block;transition:transform .6s ease .5s;transform:translateX(calc(-4 * var(--px)))}
+#tip.on .tipf i{transform:translateX(calc(2 * var(--px)))}
+body.vplay #tip{visibility:hidden}
+body.tipon .lbl.sel{visibility:hidden}
+input.rg{width:100%;margin:calc(6 * var(--px)) 0 calc(2 * var(--px));height:calc(34 * var(--px));background:transparent}
+.rgv{float:right;font-size:calc(15 * var(--px));color:rgba(255,255,255,.6);font-weight:500}
+
 /* ---------- verre (version allégée et stable) ---------- */
 .glass,
 .round,
@@ -836,8 +883,10 @@ html.noar #vid.portrait iframe{height:100%;width:56.25vh}
 <div id="app">
   <div id="stage"><canvas id="gl"></canvas></div>
   <div id="labels"></div>
+  <div id="tip" aria-hidden="true"><div class="tipin"><div class="tiph"><b id="tipV"></b><span id="tipP"></span></div><div class="tipg" id="tipG"></div><div class="tipf">Toucher pour découvrir <i>›</i></div></div></div>
 
   <div id="logo" aria-hidden="true"><img id="logoImg" alt="" draggable="false" hidden><span id="logoWord">ISG</span></div>
+  <div id="base" aria-hidden="true"><span id="baseTxt"></span></div>
 
   <header id="top">
     <div id="topBtns">
@@ -998,8 +1047,13 @@ html.noar #vid.portrait iframe{height:100%;width:56.25vh}
    APP_VERSION est comparée par le système de mise à jour :
    à chaque livraison elle doit augmenter (build.py s'en charge).
 ===================================================================== */
-const APP_VERSION = "1.8.3";
+const APP_VERSION = "1.9.0";
 const CHANGELOG = [
+  { v: "1.9.0", d: "14 décembre 2026", t: [
+    "Visite des villes : une bulle de message s’ouvre à côté de la ville avec un aperçu de ses photos ; un toucher sur la bulle ouvre la fiche",
+    "Nouvelle baseline sur le globe (ex. « Nos étudiants dans le monde ») : texte, position, taille, alignement, opacité, police, couleur, animation",
+    "Baseline : masquée, toujours affichée, ou qui apparaît en douceur à intervalle régulier (ex. 5 s toutes les 15 s)"
+  ] },
   { v: "1.8.3", d: "17 octobre 2026", t: [
     "Télé tactile : les icônes des boutons ronds sont maintenant centrées sur les anciens navigateurs",
     "Carrousel : se cale sur la carte la plus proche même sans défilement aimanté (navigateurs anciens)"
@@ -1191,6 +1245,9 @@ const store = {
 const GLOBE_DEFAULTS = { globeTheme: 'isg', landColor: '#3fc0f0', hiColor: '#d4f3ff', oceanColor: '#004f9f', markerColor: '#ffffff', hiCountries: true,
   bg: 'nuit', dots: 'normal', markerSize: 'm', lblSize: 'm', atmo: 'doux', stars: 'normal', cluster: 'normal',
   tilt: 'normale', home: 'europe', homeCity: '', zoomRest: 'normal', focusZoom: 'moyen', spinDir: 'est', tour: false };
+/* baseline sur le globe (texte sous le logo, réglable) et bulle d'aperçu de la visite */
+const BASE_DEFAULTS = { baseMode: 'off', baseText: 'Nos étudiants dans le monde', basePos: 'hg', baseX: 6, baseY: 17, baseAlign: 'left', baseSize: 36, baseOp: 100,
+  baseFont: 'title', baseCase: 'normal', baseSpace: 'normal', baseColor: 'blanc', baseShadow: true, baseAnim: 'rise', baseEvery: 15, baseFor: 5, tip: true, tipN: 3, tipMs: 5000 };
 const GLOBE_THEMES = {
   isg: { label: 'Bleu ISG', landColor: '#3fc0f0', hiColor: '#d4f3ff', oceanColor: '#004f9f', markerColor: '#ffffff' },
   turquoise: { label: 'Turquoise', landColor: '#6fe3d0', hiColor: '#e1fff9', oceanColor: '#0a5a66', markerColor: '#ffffff' },
@@ -1202,7 +1259,7 @@ const CFG = (() => {
   if (saved.v !== 3 && saved.v !== 4 && saved.v !== 5) { delete saved.labels; }
   saved.v = 5; delete saved.arcs;
   if (saved.spin === undefined) saved.spin = 'normal';
-  return Object.assign({ v: 5, fx: 'auto', input: 'auto', ui: 1, fs: true, wake: true, idleSec: 60, spin: 'normal', autoUpdate: true, labels: 'text', breathe: true, hideUi: true, logo: true }, GLOBE_DEFAULTS, saved);
+  return Object.assign({ v: 5, fx: 'auto', input: 'auto', ui: 1, fs: true, wake: true, idleSec: 60, spin: 'normal', autoUpdate: true, labels: 'text', breathe: true, hideUi: true, logo: true }, BASE_DEFAULTS, GLOBE_DEFAULTS, saved);
 })();
 function saveCfg() { store.set('cfg', CFG); applyCfg(); }
 /* ---------- type de saisie : souris (ordinateur) ou doigt (iPad, télé tactile) ----------
@@ -1260,6 +1317,7 @@ function applyCfg() {
   b.classList.toggle('hide-ui', !!CFG.hideUi);
   b.classList.toggle('no-logo', !CFG.logo);
   b.style.setProperty('--lblsz', { s: '13px', m: '15px', l: '18px' }[CFG.lblSize] || '15px');
+  if (typeof Base !== 'undefined') Base.apply();
   if (typeof G !== 'undefined' && G.applyCfg) G.applyCfg();
 }
 
@@ -1737,10 +1795,12 @@ function bindGestures(stage) {
   });
   /* souris : molette = zoom (le pincement du pavé tactile arrive aussi comme une molette) ; survol d'une destination = curseur main */
   stage.addEventListener('wheel', e => { e.preventDefault(); G.fly = null; touchAct(); G.view.zoom = clamp(G.view.zoom * Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0012)), 0.36, 1.9); applyCam(); }, { passive: false });
-  let hoverT = 0;
+  let hoverT = 0, hoverXY = null, hoverTm = 0;
+  const hoverRun = () => { hoverTm = 0; if (!hoverXY) return; hoverT = now(); const r = rect(), m = pickAt(hoverXY[0] - r.left, hoverXY[1] - r.top); stage.classList.toggle('hit', !!m); };
   stage.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || e.buttons || now() - hoverT < 60) return; hoverT = now();
-    const r = rect(), m = pickAt(e.clientX - r.left, e.clientY - r.top); stage.classList.toggle('hit', !!m);
+    if (e.pointerType !== 'mouse' || e.buttons) return; hoverXY = [e.clientX, e.clientY];
+    if (now() - hoverT < 60) { if (!hoverTm) hoverTm = setTimeout(hoverRun, 70); return; }   // dernière position toujours prise en compte
+    hoverRun();
   });
   stage.addEventListener('pointermove', e => {
     if (!P.has(e.pointerId)) return;
@@ -1877,6 +1937,7 @@ function frame(t) {
   G.pm.uniforms.uSize.value = 0.0125 * ({ fin: 0.78, normal: 1, gros: 1.32 }[CFG.dots] || 1) * (0.6 + 0.4 * Math.min(1, v.zoom));   // points un peu plus fins quand on zoome sur une ville
   applyCam();
   projectMarkers();
+  if (typeof Tip !== 'undefined' && Tip.m) Tip.place();
   const br = CFG.breathe;
   for (const m of G.markers) {
     if (m.home) continue;
@@ -1934,7 +1995,7 @@ function hidePanel(el) {
   el.classList.add('pre');
   setTimeout(() => { if (panelTok.get(el) === tok) el.hidden = true; }, 340);
 }
-function setMode(m) { S.mode = m; G.spin = (m === 'attract' && !CFG.tour); }
+function setMode(m) { S.mode = m; G.spin = (m === 'attract' && !CFG.tour); if (m !== 'attract' && m !== 'settings' && typeof Tip !== 'undefined') Tip.close(); if (typeof Base !== 'undefined') Base.tick(); }
 
 /* ---------- placement du globe à côté d'un panneau ---------- */
 function panelFocus(panel) {
@@ -2408,8 +2469,9 @@ const Kiosk = { wake: () => { } };
 function initUI() {
   initKiosk();
   buildList('');
-  G.onTouch = () => { if (S.mode === 'attract') { setMode('explore'); if (!S.current && G.selected) selectMarker(null); } };
-  setInterval(tourTick, 1000);
+  G.onTouch = () => { Tip.close(); if (S.mode === 'attract') { setMode('explore'); if (!S.current && G.selected) selectMarker(null); } };
+  setInterval(tourTick, 1000); setInterval(() => Base.tick(), 400); Base.apply(); addEventListener('resize', () => setTimeout(() => Base.apply(), 300));
+  $('#tip').addEventListener('click', () => { const l = Tip.l; if (l) { Tip.close(); S.current = null; openFiche(l.id); } });
   G.onTap = (x, y, dbl) => {
     if (S.mode === 'settings' || S.mode === 'video' || LB.on || !$('#gate').hidden) return;
     clearTimeout(S.tapT);
@@ -2553,8 +2615,97 @@ function tourTick() {
   S.tourT = now(); S.tourI = ((S.tourI == null ? -1 : S.tourI) + 1) % S.lieux.length;
   const l = S.lieux[S.tourI], m = G.markers.find(k => k.lieu === l);
   animateTo({ rx: l.lat * D2R, ry: -l.lon * D2R, z: G.home.zoom * (G.baseZoomK || 1) * 0.78 }, 2600);
-  if (m) selectMarker(m);
+  if (m) { selectMarker(m); Tip.close(); const tk = S.tourT; setTimeout(() => { if (S.tourT === tk && G.selected === m) Tip.open(m, l); }, 2300); }
 }
+
+
+/* ---------- baseline sur le globe ----------
+   Texte réglable (position, taille, alignement, opacité…). Modes : masquée, toujours visible, ou « pulsée » :
+   elle apparaît en douceur toutes les N secondes pendant M secondes. */
+const BASE_POS = { hg: [6, 17, 'left'], hc: [50, 17, 'center'], hd: [94, 17, 'right'], mc: [50, 50, 'center'], bg: [6, 90, 'left'], bc: [50, 90, 'center'], bd: [94, 90, 'right'] };
+const BASE_COL = { blanc: '#ffffff', ciel: '#3fc0f0', pale: '#d4f3ff', bleu: '#004f9f' };
+const Base = {
+  t0: 0,
+  apply() {
+    const el = $('#base'); if (!el) return;
+    const al = CFG.baseAlign, tx = al === 'center' ? '-50%' : al === 'right' ? '-100%' : '0%', ty = CFG.basePos === 'mc' ? '-50%' : (+CFG.baseY > 60 ? '-100%' : '0%');
+    const st = el.style;
+    /* pendant les réglages, le panneau couvre une partie de l'écran : la baseline se place dans la partie visible du globe */
+    let bx = (+CFG.baseX) + '%', by = (+CFG.baseY) + '%';
+    const ad = $('#admin');
+    if (document.body.classList.contains('split') && ad && !ad.hidden) {
+      const a = ad.getBoundingClientRect(), ap = $('#app').getBoundingClientRect();
+      if (a.width < ap.width * 0.8) { bx = (a.right - ap.left + (ap.right - a.right) * (+CFG.baseX) / 100) + 'px'; }
+      else if (a.top > ap.height * 0.25) { by = ((a.top - ap.top) * (+CFG.baseY) / 100) + 'px'; }
+    }
+    st.setProperty('--bx', bx); st.setProperty('--by', by);
+    st.setProperty('--btx', tx); st.setProperty('--bty', ty); st.setProperty('--bal', al);
+    st.setProperty('--bsz', 'calc(' + (+CFG.baseSize) + ' * var(--px))');
+    st.setProperty('--bop', String((+CFG.baseOp) / 100));
+    st.setProperty('--bls', { serre: '0', normal: '.02em', large: '.1em', xl: '.22em' }[CFG.baseSpace] || '.02em');
+    st.setProperty('--bco', BASE_COL[CFG.baseColor] || '#fff');
+    el.dataset.font = CFG.baseFont; el.dataset.case = CFG.baseCase === 'up' ? 'up' : ''; el.dataset.shadow = CFG.baseShadow ? 'on' : ''; el.dataset.anim = CFG.baseAnim;
+    const t = $('#baseTxt'); if (t.textContent !== CFG.baseText) t.textContent = CFG.baseText || '';
+    Base.t0 = now() - Math.max(0, (+CFG.baseEvery || 15) * 1000 - 1500);   // en mode « pulsée », première apparition 1,5 s après
+    Base.tick();
+  },
+  want() {
+    if (CFG.baseMode === 'off' || !String(CFG.baseText || '').trim()) return false;
+    if (!(S.mode === 'attract' || S.mode === 'explore' || S.mode === 'settings')) return false;
+    if (CFG.baseMode === 'on' || S.mode === 'settings') return true;     // pendant les réglages, elle reste visible pour voir les changements
+    const per = Math.max(2, +CFG.baseEvery || 15) * 1000, dur = Math.min(per, Math.max(1, +CFG.baseFor || 5) * 1000);
+    return dur >= per || ((now() - Base.t0) % per) < dur;
+  },
+  tick() {
+    const el = $('#base'); if (!el) return;
+    const w = Base.want(); if (w === Base.on) return; Base.on = w;
+    clearTimeout(Base.ht);
+    if (w) { el.classList.add('vis'); void el.offsetWidth; requestAnimationFrame(() => { if (Base.on) el.classList.add('show'); }); }
+    else { el.classList.remove('show'); Base.ht = setTimeout(() => { if (!Base.on) el.classList.remove('vis'); }, 1100); }
+  }
+};
+
+/* ---------- bulle d'aperçu : pendant la visite, une bulle s'ouvre à côté de la ville avec quelques photos ---------- */
+const Tip = {
+  m: null, l: null, tok: 0,
+  photos(l, n) {
+    const out = [], seen = {}; const add = u => { if (u && !seen[u] && out.length < n) { seen[u] = 1; out.push(u); } };
+    if (l.cover && l.cover.url) add(l.cover.url);
+    photosOf(l).forEach(p => add(p.url));
+    videosOf(l).forEach(v => { if (v.poster) add(v.poster); });
+    return out;
+  },
+  open(m, l) {
+    Tip.close(true);
+    if (!CFG.tip || !m || !l) return;
+    const ph = Tip.photos(l, +CFG.tipN || 3); if (!ph.length) return;
+    const el = $('#tip'); $('#tipV').textContent = l.ville || ''; $('#tipP').textContent = l.pays || '';
+    const g = $('#tipG'); g.className = 'tipg n' + ph.length; g.innerHTML = ph.map(u => `<i style="background-image:${cssUrl(srcOf(u, 520))}"></i>`).join('');
+    Tip.m = m; Tip.l = l; const tok = ++Tip.tok;
+    el.classList.add('vis'); document.body.classList.add('tipon'); Tip.place(true); void el.offsetWidth;
+    requestAnimationFrame(() => { if (Tip.tok === tok) el.classList.add('on'); });
+    Tip.ct = setTimeout(() => { if (Tip.tok === tok) Tip.close(); }, Math.min(+CFG.tipMs || 5000, 5800));
+  },
+  close(now_) {
+    clearTimeout(Tip.ct); const el = $('#tip'); if (!el || !Tip.m) { if (el && now_) el.classList.remove('on', 'vis'); document.body.classList.remove('tipon'); return; }
+    const tok = ++Tip.tok; Tip.m = null; Tip.l = null; el.classList.remove('on'); document.body.classList.remove('tipon');
+    if (now_) el.classList.remove('vis'); else setTimeout(() => { if (Tip.tok === tok) el.classList.remove('vis'); }, 420);
+  },
+  /* appelée à chaque image : la bulle suit la ville pendant que le globe bouge */
+  place(first) {
+    const m = Tip.m; if (!m) return; const el = $('#tip');
+    if (m.facing < 0.25) { if (!Tip.hid) { Tip.hid = true; el.style.opacity = '0'; } return; } else if (Tip.hid) { Tip.hid = false; el.style.opacity = ''; }
+    const w = el.offsetWidth || 310 * UI.k, h = el.offsetHeight || 260 * UI.k, gap = 40 * UI.k, mg = 14 * UI.k;
+    let right = m.sx + gap + w <= G.w - mg;
+    if (!right && m.sx - gap - w < mg) right = m.sx < G.w / 2;
+    let x = right ? m.sx + gap : m.sx - gap - w, y = m.sy - h / 2;
+    y = Math.max(mg, Math.min(G.h - h - mg, y)); x = Math.max(mg, Math.min(G.w - w - mg, x));
+    const ty = Math.max(26 * UI.k, Math.min(h - 26 * UI.k, m.sy - y));
+    if (first || Tip.side !== right) { el.classList.toggle('r', right); el.classList.toggle('l', !right); Tip.side = right; el.style.setProperty('--tox', right ? '0%' : '100%'); }
+    if (first || Math.abs(ty - (Tip.ty || 0)) > 0.5) { Tip.ty = ty; el.style.setProperty('--ty', ty + 'px'); el.style.setProperty('--toy', ty + 'px'); }
+    el.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+  }
+};
 
 /* =====================================================================
    ESPACE ÉQUIPE (code d'accès) — trois pages séparées :
@@ -2626,7 +2777,7 @@ function vHub() {
   const row = (k, t, col, ic, sum) => `<button class="grow" data-page="${k}"><i class="sic" style="background:${col}"><svg viewBox="0 0 24 24">${ic}</svg></i><div class="m"><div class="t">${t}</div><div class="s">${esc(sum)}</div></div>${CHEV}</button>`;
   return `
     <div class="group">${secRow('maj')}${secRow('securite')}</div>
-    <div class="group mt">${['source', 'interface', 'globe', 'affichage'].map(secRow).join('')}</div>
+    <div class="group mt">${['source', 'interface', 'globe', 'baseline', 'affichage'].map(secRow).join('')}</div>
     <div class="group mt">
       ${row('data', 'Données', '#7b8cff', '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>', `${S.lieux.length} destination${S.lieux.length > 1 ? 's' : ''} · ${nM} média${nM > 1 ? 's' : ''}${SRC.on ? ' · Google Sheet' : ''}`)}
       ${row('stats', 'Statistiques', '#2fcfa5', '<path d="M5 20V10M12 20V4M19 20v-7"/>', `Aujourd’hui : ${td.s} visiteur${td.s > 1 ? 's' : ''}`)}
@@ -2652,6 +2803,7 @@ const SET_SECTIONS = {
   source: { t: 'Source des données', c: '#ff9f0a', i: '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17.2 8.6 4.5 4.5 0 0 1 17.5 18z"/>', sum: () => SRC.on ? ('Google Sheet · ' + srcAgo()) : 'Désactivée (données de cet appareil)', v: () => sSource() },
   interface: { t: 'Interface', c: '#5e5ce6', i: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', sum: () => `Logo, boutons ${CFG.hideUi ? 'invisibles' : 'visibles'}, inactivité`, v: () => sInterface() },
   globe: { t: 'Globe', c: '#32ade6', i: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>', sum: () => `${(GLOBE_THEMES[CFG.globeTheme] || { label: 'Personnalisé' }).label} · fond ${{ bleu: 'bleu', nuit: 'nuit', sombre: 'très sombre', noir: 'noir' }[CFG.bg] || ''}`, v: () => sGlobe() },
+  baseline: { t: 'Baseline et bulles', c: '#ff375f', i: '<path d="M4 7h16M4 12h10"/><path d="M4 17h7"/><circle cx="18" cy="17" r="2.2"/>', sum: () => `Baseline ${{ off: 'masquée', on: 'toujours visible', pulse: `${CFG.baseFor} s toutes les ${CFG.baseEvery} s` }[CFG.baseMode] || 'masquée'} · bulles ${CFG.tip ? 'activées' : 'désactivées'}`, v: () => sBaseline() },
   affichage: { t: 'Affichage', c: '#30d158', i: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>', sum: () => 'Effets visuels : ' + ({ auto: 'automatique', full: 'complets', lite: 'allégés' }[CFG.fx] || 'automatique'), v: () => sAffichage() }
 };
 function secRow(k) {
@@ -2749,16 +2901,56 @@ function sGlobe() {
     <div class="btnrow"><button class="btn ghost" data-act="globeReset" data-confirm="1">Réinitialiser le globe</button></div>`;
 }
 
+/* ---------- Réglages › Baseline et bulles ---------- */
+const rg = (key, min, max, step, val, unit) => `<div class="grow col"><div class="t">${key[1]}<span class="rgv" data-rgv="${key[0]}">${val}${unit}</span></div><input class="rg" type="range" data-rg="${key[0]}" data-unit="${unit}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+function sBaseline() {
+  const pulse = CFG.baseMode === 'pulse';
+  return `
+    <div class="lsub" style="margin:calc(6 * var(--px)) calc(4 * var(--px)) 0">Le globe, à côté, change en direct. Pendant ces réglages la baseline reste affichée pour que vous la voyiez.</div>
+    <div class="gl">BASELINE</div>
+    <div class="group">
+      ${grow('Affichage', '« Par intermittence » : elle apparaît en douceur, puis disparaît.', seg('baseMode', [['off', 'Masquée'], ['on', 'Toujours'], ['pulse', 'Par intermittence']], CFG.baseMode))}
+      ${pulse ? grow('Elle apparaît toutes les', '', seg('baseEvery', [[8, '8 s'], [10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s'], [60, '1 min']], CFG.baseEvery)) : ''}
+      ${pulse ? grow('Pendant', '', seg('baseFor', [[3, '3 s'], [5, '5 s'], [8, '8 s'], [10, '10 s']], CFG.baseFor)) : ''}
+      <div class="grow col"><div class="t">Texte</div><input class="in" id="bText" value="${esc(CFG.baseText)}" placeholder="Nos étudiants dans le monde" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="90"></div>
+    </div>
+    <div class="gl">EMPLACEMENT</div>
+    <div class="group">
+      ${grow('Position', 'Points de départ ; affinez ensuite avec les curseurs.', seg('basePos', [['hg', 'Haut gauche'], ['hc', 'Haut centre'], ['hd', 'Haut droite'], ['mc', 'Centre'], ['bg', 'Bas gauche'], ['bc', 'Bas centre'], ['bd', 'Bas droite']], CFG.basePos))}
+      ${rg(['baseX', 'Position horizontale'], 0, 100, 1, CFG.baseX, ' %')}
+      ${rg(['baseY', 'Position verticale'], 0, 100, 1, CFG.baseY, ' %')}
+      ${grow('Alignement du texte', 'Le texte se cale à gauche, au centre ou à droite du point choisi.', seg('baseAlign', [['left', 'Gauche'], ['center', 'Centré'], ['right', 'Droite']], CFG.baseAlign))}
+    </div>
+    <div class="gl">STYLE</div>
+    <div class="group">
+      ${rg(['baseSize', 'Taille'], 16, 120, 2, CFG.baseSize, '')}
+      ${rg(['baseOp', 'Opacité'], 10, 100, 5, CFG.baseOp, ' %')}
+      ${grow('Police', '', seg('baseFont', [['title', 'Titre (gras)'], ['text', 'Texte']], CFG.baseFont))}
+      ${grow('Casse', '', seg('baseCase', [['normal', 'Normale'], ['up', 'MAJUSCULES']], CFG.baseCase))}
+      ${grow('Espacement des lettres', '', seg('baseSpace', [['serre', 'Serré'], ['normal', 'Normal'], ['large', 'Large'], ['xl', 'Très large']], CFG.baseSpace))}
+      ${grow('Couleur', '', seg('baseColor', [['blanc', 'Blanc'], ['pale', 'Bleu pâle'], ['ciel', 'Bleu ciel'], ['bleu', 'Bleu ISG']], CFG.baseColor))}
+      ${srow('Ombre portée', 'Améliore la lisibilité sur les zones claires du globe.', 'baseShadow')}
+      ${grow('Animation d’apparition', '', seg('baseAnim', [['fade', 'Fondu'], ['rise', 'Montée'], ['blur', 'Flou'], ['zoom', 'Zoom']], CFG.baseAnim))}
+    </div>
+    <div class="gl">BULLES D’APERÇU (MODE VISITE)</div>
+    <div class="group">
+      ${srow('Bulle de photos à côté de la ville', 'Pendant la visite, une bulle montre quelques photos ; un toucher ouvre la fiche.', 'tip')}
+      ${grow('Nombre de photos', '', seg('tipN', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], CFG.tipN))}
+      ${grow('Durée d’affichage', '', seg('tipMs', [[3000, '3 s'], [4000, '4 s'], [5000, '5 s'], [5800, '6 s']], CFG.tipMs))}
+    </div>
+    <div class="btnrow"><button class="btn ghost" data-act="baseReset" data-confirm="1">Réinitialiser la baseline</button></div>`;
+}
+
 /* ---------- aperçu en direct : le globe reste visible à côté des réglages ---------- */
 function syncSplit() {
-  const want = !!A.open && A.page === 'settings' && A.stab === 'globe' && !A.sub;
+  const want = !!A.open && A.page === 'settings' && (A.stab === 'globe' || A.stab === 'baseline') && !A.sub;
   if (want === !!A.split) return;
   A.split = want; document.body.classList.toggle('split', want);
   if (!G.ready) return;
   requestAnimationFrame(() => {
     if (want) { const land = G.w >= G.h; G.baseZoomK = land ? 1.12 : 1.5; G.baseShift = land ? { x: -$('#admin').offsetWidth / 2, y: 0 } : { x: 0, y: G.h * 0.27 }; G.spin = !CFG.tour; }
     else { G.baseZoomK = 1; G.baseShift = { x: 0, y: 0 }; if (S.mode === 'settings') G.spin = false; }
-    G.applyCfg(); resetView(900);
+    G.applyCfg(); resetView(900); setTimeout(() => Base.apply(), 700);
   });
 }
 
@@ -3396,6 +3588,7 @@ async function onAct(b) {
     case 'srcCrop': openCardCrop(b.dataset.mid); break;
     case 'srcSync': { const st = await Sync.run({ manual: true, force: true }); refreshSourceUi(); if (st) toast(st.ok ? st.msg : 'Échec : ' + st.msg, 4200); if ($('#aBody') && A.page === 'data') renderAdmin(); break; }
     case 'srcTest': { A.srcRep = [{ ok: null, t: 'Test en cours…' }]; refreshSourceUi(); const lines = []; await Sync.test(l => { lines.push(l); A.srcRep = lines.concat([{ ok: null, t: 'Vérification…' }]); refreshSourceUi(); }); A.srcRep = lines; refreshSourceUi(); break; }
+    case 'baseReset': Object.assign(CFG, BASE_DEFAULTS); saveCfg(); renderAdmin(); toast('Baseline réinitialisée'); break;
     case 'globeReset': Object.assign(CFG, GLOBE_DEFAULTS, { spin: 'normal', labels: 'text', breathe: true }); saveCfg(); renderAdmin(); toast('Globe réinitialisé'); break;
 
     case 'newDest': A.draft = emptyLieu(); A.isNew = true; go('dest'); break;
@@ -3484,6 +3677,8 @@ function initAdmin() {
       if (k === 'stab') { A.stab = v; A.page = 'settings'; renderAdmin(true); return; }
       if (k === 'decor') { Object.assign(CFG, { sobre: { stars: 'off', atmo: 'off' }, normal: { stars: 'normal', atmo: 'doux' }, riche: { stars: 'beaucoup', atmo: 'fort' } }[v]); saveCfg(); renderAdmin(); return; }
       if (k === 'gsize') { Object.assign(CFG, { s: { dots: 'fin', markerSize: 's', lblSize: 's' }, m: { dots: 'normal', markerSize: 'm', lblSize: 'm' }, l: { dots: 'gros', markerSize: 'l', lblSize: 'l' } }[v]); saveCfg(); renderAdmin(); if (G.ready) requestAnimationFrame(() => G.remeasure()); return; }
+      if (k === 'basePos' && BASE_POS[v]) { CFG.basePos = v; CFG.baseX = BASE_POS[v][0]; CFG.baseY = BASE_POS[v][1]; CFG.baseAlign = BASE_POS[v][2]; saveCfg(); renderAdmin(); return; }
+      if (k === 'baseX' || k === 'baseY') CFG.basePos = 'perso';
       if (k === 'rest') { if (v === 'visite') { CFG.tour = true; if (CFG.spin === 'off') CFG.spin = 'normal'; } else { CFG.tour = false; CFG.spin = v; } saveCfg(); if (G.ready && S.mode === 'settings') G.spin = !CFG.tour && CFG.spin !== 'off'; S.tourT = 0; renderAdmin(); return; }
       if (k === 'globeTheme' && GLOBE_THEMES[v]) { const th = GLOBE_THEMES[v]; Object.assign(CFG, { globeTheme: v, landColor: th.landColor, hiColor: th.hiColor, oceanColor: th.oceanColor, markerColor: th.markerColor }); saveCfg(); renderAdmin(); return; }
       if (k === 'mRatio') { A.md.ratio = v === 'land' ? 1.7778 : v === 'port' ? 0.5625 : 0; renderAdmin(); return; }
@@ -3500,6 +3695,8 @@ function initAdmin() {
   });
   body.addEventListener('input', e => {
     touchAct();
+    if (e.target.id === 'bText') { CFG.baseText = e.target.value; store.set('cfg', CFG); Base.apply(); return; }
+    if (e.target.dataset && e.target.dataset.rg) { const k = e.target.dataset.rg; CFG[k] = +e.target.value; if (k === 'baseX' || k === 'baseY') CFG.basePos = 'perso'; store.set('cfg', CFG); Base.apply(); const o = body.querySelector('[data-rgv="' + k + '"]'); if (o) o.textContent = e.target.value + (e.target.dataset.unit || ''); return; }
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
     if (A.sub === 'dest') { setPath(A.draft, f, e.target.value); if (f === 'cover.url' && !e.target.value) A.draft.cover = null; }
     else if (A.sub === 'etu') { setPath(A.ed, f, e.target.value); if (f === 'prenom') { const av = $('.av'); if (av && !A.ed.photo) av.textContent = initials(e.target.value); } }
