@@ -130,7 +130,7 @@ html[data-bg=noir]{--bg1:#02050a;--bg2:#010307;--bg3:#000;--glow:rgba(20,60,120,
 #gl{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
 #labels{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden}
 /* ---------- baseline sur le globe ---------- */
-#base{position:absolute;left:var(--bx,6%);top:var(--by,16%);z-index:4;pointer-events:none;max-width:86%;transform:translate(var(--btx,0%),var(--bty,0%));text-align:var(--bal,left);visibility:hidden}
+#base{position:absolute;left:var(--bx,6%);top:var(--by,16%);z-index:4;pointer-events:none;max-width:86%;transform:translate(var(--btx,0%),var(--bty,-50%));text-align:var(--bal,left);visibility:hidden}
 #base.vis{visibility:visible}
 #baseTxt{display:block;font-family:var(--f-title);font-weight:700;font-size:var(--bsz,calc(32 * var(--px)));line-height:1.15;letter-spacing:var(--bls,.02em);color:var(--bco,#fff);opacity:0;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .9s ease;will-change:opacity,transform}
 #base[data-font=text] #baseTxt{font-family:var(--f-text);font-weight:500}
@@ -147,9 +147,9 @@ body.vplay #base{visibility:hidden}
 #tip.vis{visibility:visible}
 #tip.on{pointer-events:auto}
 .tipin{position:relative;width:calc(310 * var(--px));padding:calc(14 * var(--px)) calc(14 * var(--px)) calc(12 * var(--px));border-radius:calc(24 * var(--px));background:rgba(7,36,72,.8);border:calc(1 * var(--px)) solid rgba(255,255,255,.3);box-shadow:0 calc(18 * var(--px)) calc(44 * var(--px)) rgba(0,10,30,.5),inset 0 calc(1 * var(--px)) 0 rgba(255,255,255,.3);
-  opacity:0;transform:scale(.5) translateY(calc(10 * var(--px)));transform-origin:var(--tox,0%) var(--toy,50%);transition:opacity .28s ease,transform .3s ease-in;-webkit-tap-highlight-color:transparent}
+  opacity:0;transform:scale(.88) translateY(calc(6 * var(--px)));transform-origin:var(--tox,0%) var(--toy,50%);transition:opacity .6s ease,transform .7s cubic-bezier(.3,.1,.3,1);-webkit-tap-highlight-color:transparent}
 html.fxfull .tipin{-webkit-backdrop-filter:blur(calc(18 * var(--px))) saturate(1.3);backdrop-filter:blur(calc(18 * var(--px))) saturate(1.3);background:rgba(7,36,72,.62)}
-#tip.on .tipin{opacity:1;transform:none;transition:opacity .35s ease,transform .62s cubic-bezier(.2,1.45,.35,1)}
+#tip.on .tipin{opacity:1;transform:none;transition:opacity .38s ease-out,transform .5s cubic-bezier(.2,.9,.3,1.12)}
 .tipin:after{content:"";position:absolute;top:var(--ty,50%);width:calc(22 * var(--px));height:calc(22 * var(--px));margin-top:calc(-11 * var(--px));background:inherit;border:calc(1 * var(--px)) solid rgba(255,255,255,.3);-webkit-transform:rotate(45deg);transform:rotate(45deg);border-radius:calc(4 * var(--px))}
 #tip.r .tipin:after{left:calc(-11 * var(--px));border-right:0;border-top:0}
 #tip.l .tipin:after{right:calc(-11 * var(--px));border-left:0;border-bottom:0}
@@ -158,12 +158,12 @@ html.fxfull .tipin:after{background:rgba(7,36,72,.8)}
 .tiph b{font-family:var(--f-title);font-weight:700;font-size:calc(22 * var(--px));color:#fff;overflow:hidden;text-overflow:ellipsis}
 .tiph span{margin-left:calc(10 * var(--px));font-size:calc(15 * var(--px));color:rgba(255,255,255,.65);overflow:hidden;text-overflow:ellipsis}
 .tipg{position:relative;height:calc(170 * var(--px));border-radius:calc(16 * var(--px));overflow:hidden}
-.tipg i{position:absolute;display:block;border:calc(2 * var(--px)) solid transparent;background-clip:padding-box;background-size:cover;background-position:center;background-color:rgba(255,255,255,.08);opacity:0;transform:scale(1.12);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.tipg i{position:absolute;display:block;border:calc(2 * var(--px)) solid transparent;background-clip:padding-box;background-size:cover;background-position:center;background-color:rgba(255,255,255,.08);opacity:0;transform:scale(1.12);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 #tip.on .tipg i{opacity:1;transform:none}
-#tip.on .tipg i:nth-child(1){transition-delay:.22s}
-#tip.on .tipg i:nth-child(2){transition-delay:.34s}
-#tip.on .tipg i:nth-child(3){transition-delay:.46s}
-#tip.on .tipg i:nth-child(4){transition-delay:.58s}
+#tip.on .tipg i:nth-child(1){transition-delay:.08s}
+#tip.on .tipg i:nth-child(2){transition-delay:.16s}
+#tip.on .tipg i:nth-child(3){transition-delay:.24s}
+#tip.on .tipg i:nth-child(4){transition-delay:.32s}
 .tipg.n1 i{left:0;top:0;width:100%;height:100%}
 .tipg.n2 i:nth-child(1){left:0;top:0;width:50%;height:100%}.tipg.n2 i:nth-child(2){left:50%;top:0;width:50%;height:100%}
 .tipg.n3 i:nth-child(1){left:0;top:0;width:60%;height:100%}.tipg.n3 i:nth-child(2){left:60%;top:0;width:40%;height:50%}.tipg.n3 i:nth-child(3){left:60%;top:50%;width:40%;height:50%}
@@ -173,6 +173,20 @@ html.fxfull .tipin:after{background:rgba(7,36,72,.8)}
 #tip.on .tipf i{transform:translateX(calc(2 * var(--px)))}
 body.vplay #tip{visibility:hidden}
 body.tipon .lbl.sel{visibility:hidden}
+/* ---------- placement de la baseline directement sur le globe ---------- */
+body.bedit #admin{visibility:hidden;pointer-events:none}
+body.bedit #base{pointer-events:auto;cursor:move;touch-action:none;visibility:visible;outline:calc(2 * var(--px)) dashed rgba(255,255,255,.7);outline-offset:calc(10 * var(--px));border-radius:calc(6 * var(--px))}
+#bedit{position:absolute;left:50%;bottom:calc(var(--sab) + calc(26 * var(--px)));transform:translateX(-50%);z-index:40;display:flex;align-items:center;padding:calc(10 * var(--px)) calc(14 * var(--px));border-radius:calc(999 * var(--px));background:rgba(8,36,70,.86);border:calc(1 * var(--px)) solid rgba(255,255,255,.25);box-shadow:0 calc(12 * var(--px)) calc(34 * var(--px)) rgba(0,10,30,.5);white-space:nowrap}
+#bedit span{font-size:calc(16 * var(--px));opacity:.85;margin-right:calc(14 * var(--px))}
+#bedit[hidden]{display:none}
+#bedit .mini{margin-left:calc(8 * var(--px))}
+#bedit .pri{background:var(--sky);color:var(--ink);font-family:var(--f-title);font-weight:700}
+html.nogap #bedit>*+*{margin-left:calc(8 * var(--px))}
+#beG{position:absolute;left:0;top:0;right:0;bottom:0;z-index:3;pointer-events:none}
+#beG i{position:absolute;background:rgba(63,192,240,.0);transition:background .15s}
+#beV{left:50%;top:0;width:calc(2 * var(--px));height:100%;margin-left:calc(-1 * var(--px))}
+#beH{top:50%;left:0;height:calc(2 * var(--px));width:100%;margin-top:calc(-1 * var(--px))}
+#beG i.on{background:rgba(63,192,240,.85)}
 input.rg{width:100%;margin:calc(6 * var(--px)) 0 calc(2 * var(--px));height:calc(34 * var(--px));background:transparent}
 .rgv{float:right;font-size:calc(15 * var(--px));color:rgba(255,255,255,.6);font-weight:500}
 
@@ -886,6 +900,8 @@ html.noar #vid.portrait iframe{height:100%;width:56.25vh}
   <div id="tip" aria-hidden="true"><div class="tipin"><div class="tiph"><b id="tipV"></b><span id="tipP"></span></div><div class="tipg" id="tipG"></div><div class="tipf">Toucher pour découvrir <i>›</i></div></div></div>
 
   <div id="logo" aria-hidden="true"><img id="logoImg" alt="" draggable="false" hidden><span id="logoWord">ISG</span></div>
+  <div id="bedit" hidden><span>Glissez le texte où vous voulez</span><button class="mini" data-be="smaller" aria-label="Réduire">A−</button><button class="mini" data-be="bigger" aria-label="Agrandir">A+</button><button class="mini" data-be="center">Centrer</button><button class="mini pri" data-be="done">Terminer</button></div>
+  <div id="beG" hidden><i id="beV"></i><i id="beH"></i></div>
   <div id="base" aria-hidden="true"><span id="baseTxt"></span></div>
 
   <header id="top">
@@ -1047,8 +1063,13 @@ html.noar #vid.portrait iframe{height:100%;width:56.25vh}
    APP_VERSION est comparée par le système de mise à jour :
    à chaque livraison elle doit augmenter (build.py s'en charge).
 ===================================================================== */
-const APP_VERSION = "1.9.0";
+const APP_VERSION = "1.9.1";
 const CHANGELOG = [
+  { v: "1.9.1", d: "14 décembre 2026", t: [
+    "Baseline : on la place directement sur le globe, en la glissant du doigt (repères de centrage, taille +/−, alignement)",
+    "Bulles de visite : arrivée plus rapide, entrée et sortie plus douces ; elles montrent uniquement les photos des étudiants (plus la photo de couverture)",
+    "Mode visite : ordre des villes au choix (liste, parcours géographique, aléatoire) et durée par ville réglable"
+  ] },
   { v: "1.9.0", d: "14 décembre 2026", t: [
     "Visite des villes : une bulle de message s’ouvre à côté de la ville avec un aperçu de ses photos ; un toucher sur la bulle ouvre la fiche",
     "Nouvelle baseline sur le globe (ex. « Nos étudiants dans le monde ») : texte, position, taille, alignement, opacité, police, couleur, animation",
@@ -1246,8 +1267,8 @@ const GLOBE_DEFAULTS = { globeTheme: 'isg', landColor: '#3fc0f0', hiColor: '#d4f
   bg: 'nuit', dots: 'normal', markerSize: 'm', lblSize: 'm', atmo: 'doux', stars: 'normal', cluster: 'normal',
   tilt: 'normale', home: 'europe', homeCity: '', zoomRest: 'normal', focusZoom: 'moyen', spinDir: 'est', tour: false };
 /* baseline sur le globe (texte sous le logo, réglable) et bulle d'aperçu de la visite */
-const BASE_DEFAULTS = { baseMode: 'off', baseText: 'Nos étudiants dans le monde', basePos: 'hg', baseX: 6, baseY: 17, baseAlign: 'left', baseSize: 36, baseOp: 100,
-  baseFont: 'title', baseCase: 'normal', baseSpace: 'normal', baseColor: 'blanc', baseShadow: true, baseAnim: 'rise', baseEvery: 15, baseFor: 5, tip: true, tipN: 3, tipMs: 5000 };
+const BASE_DEFAULTS = { baseMode: 'off', baseText: 'Nos étudiants dans le monde', baseX: 6, baseY: 17, baseAlign: 'left', baseSize: 36, baseOp: 100,
+  baseFont: 'title', baseCase: 'normal', baseSpace: 'normal', baseColor: 'blanc', baseShadow: true, baseAnim: 'rise', baseEvery: 15, baseFor: 5, tip: true, tipN: 3, tipMs: 5000, tourOrder: 'liste', tourSec: 9 };
 const GLOBE_THEMES = {
   isg: { label: 'Bleu ISG', landColor: '#3fc0f0', hiColor: '#d4f3ff', oceanColor: '#004f9f', markerColor: '#ffffff' },
   turquoise: { label: 'Turquoise', landColor: '#6fe3d0', hiColor: '#e1fff9', oceanColor: '#0a5a66', markerColor: '#ffffff' },
@@ -2609,35 +2630,55 @@ function checkNews() {
 
 
 /* ---------- visite des villes : au repos, le globe se rend de ville en ville ---------- */
+function tourPick() {
+  const L = S.lieux, n = L.length; if (!n) return 0;
+  const ord = CFG.tourOrder, last = S.tourI == null ? -1 : S.tourI;
+  if (ord === 'alea') {
+    if (!S.tourBag || !S.tourBag.length) { const b = L.map((_, i) => i).filter(i => i !== last); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; } S.tourBag = b; }
+    return S.tourBag.pop();
+  }
+  if (ord === 'proche' && last > -1) {
+    /* parcours géographique : toujours la ville non visitée la plus proche de la précédente */
+    if (!S.tourSeen || S.tourSeen.length >= n) S.tourSeen = [last];
+    const a = L[last], d = l => { const p1 = a.lat * D2R, p2 = l.lat * D2R, dl = (l.lon - a.lon) * D2R; return Math.acos(Math.max(-1, Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl)))); };
+    let best = -1, bd = 1e9; L.forEach((l, i) => { if (S.tourSeen.indexOf(i) < 0) { const x = d(l); if (x < bd) { bd = x; best = i; } } });
+    if (best < 0) best = (last + 1) % n; S.tourSeen.push(best); return best;
+  }
+  S.tourSeen = [(last + 1) % n]; return (last + 1) % n;
+}
 function tourTick() {
   if (!CFG.tour || !(S.mode === 'attract' || (S.mode === 'settings' && document.body.classList.contains('split'))) || !G.ready || !S.lieux.length || G.fly || document.hidden) return;
-  if (now() - (S.tourT || 0) < 9000) return;
-  S.tourT = now(); S.tourI = ((S.tourI == null ? -1 : S.tourI) + 1) % S.lieux.length;
+  if (now() - (S.tourT || 0) < (+CFG.tourSec || 9) * 1000) return;
+  S.tourT = now(); S.tourI = tourPick();
   const l = S.lieux[S.tourI], m = G.markers.find(k => k.lieu === l);
   animateTo({ rx: l.lat * D2R, ry: -l.lon * D2R, z: G.home.zoom * (G.baseZoomK || 1) * 0.78 }, 2600);
-  if (m) { selectMarker(m); Tip.close(); const tk = S.tourT; setTimeout(() => { if (S.tourT === tk && G.selected === m) Tip.open(m, l); }, 2300); }
+  if (m) { selectMarker(m); Tip.close(); const tk = S.tourT; setTimeout(() => { if (S.tourT === tk && G.selected === m) Tip.open(m, l); }, 1300); }
 }
 
 
 /* ---------- baseline sur le globe ----------
    Texte réglable (position, taille, alignement, opacité…). Modes : masquée, toujours visible, ou « pulsée » :
    elle apparaît en douceur toutes les N secondes pendant M secondes. */
-const BASE_POS = { hg: [6, 17, 'left'], hc: [50, 17, 'center'], hd: [94, 17, 'right'], mc: [50, 50, 'center'], bg: [6, 90, 'left'], bc: [50, 90, 'center'], bd: [94, 90, 'right'] };
 const BASE_COL = { blanc: '#ffffff', ciel: '#3fc0f0', pale: '#d4f3ff', bleu: '#004f9f' };
 const Base = {
   t0: 0,
+  /* zone où se place la baseline : tout l'écran, ou la partie visible du globe quand le panneau de réglages en couvre une */
+  area() {
+    const ap = $('#app').getBoundingClientRect(), r = { x0: 0, y0: 0, w: ap.width, h: ap.height, split: false }, ad = $('#admin');
+    if (document.body.classList.contains('split') && ad && !ad.hidden) {
+      const a = ad.getBoundingClientRect();
+      if (a.width < ap.width * 0.8) { r.x0 = a.right - ap.left; r.w = ap.right - a.right; r.split = true; }
+      else if (a.top > ap.height * 0.25) { r.h = a.top - ap.top; r.split = true; }
+    }
+    return r;
+  },
   apply() {
     const el = $('#base'); if (!el) return;
-    const al = CFG.baseAlign, tx = al === 'center' ? '-50%' : al === 'right' ? '-100%' : '0%', ty = CFG.basePos === 'mc' ? '-50%' : (+CFG.baseY > 60 ? '-100%' : '0%');
+    const al = CFG.baseAlign, tx = al === 'center' ? '-50%' : al === 'right' ? '-100%' : '0%', ty = '-50%';
     const st = el.style;
     /* pendant les réglages, le panneau couvre une partie de l'écran : la baseline se place dans la partie visible du globe */
-    let bx = (+CFG.baseX) + '%', by = (+CFG.baseY) + '%';
-    const ad = $('#admin');
-    if (document.body.classList.contains('split') && ad && !ad.hidden) {
-      const a = ad.getBoundingClientRect(), ap = $('#app').getBoundingClientRect();
-      if (a.width < ap.width * 0.8) { bx = (a.right - ap.left + (ap.right - a.right) * (+CFG.baseX) / 100) + 'px'; }
-      else if (a.top > ap.height * 0.25) { by = ((a.top - ap.top) * (+CFG.baseY) / 100) + 'px'; }
-    }
+    const ar = Base.area(); let bx = (+CFG.baseX) + '%', by = (+CFG.baseY) + '%';
+    if (ar.split) { bx = (ar.x0 + ar.w * (+CFG.baseX) / 100) + 'px'; by = (ar.y0 + ar.h * (+CFG.baseY) / 100) + 'px'; }
     st.setProperty('--bx', bx); st.setProperty('--by', by);
     st.setProperty('--btx', tx); st.setProperty('--bty', ty); st.setProperty('--bal', al);
     st.setProperty('--bsz', 'calc(' + (+CFG.baseSize) + ' * var(--px))');
@@ -2650,6 +2691,7 @@ const Base = {
     Base.tick();
   },
   want() {
+    if (Base.edit) return true;
     if (CFG.baseMode === 'off' || !String(CFG.baseText || '').trim()) return false;
     if (!(S.mode === 'attract' || S.mode === 'explore' || S.mode === 'settings')) return false;
     if (CFG.baseMode === 'on' || S.mode === 'settings') return true;     // pendant les réglages, elle reste visible pour voir les changements
@@ -2668,11 +2710,12 @@ const Base = {
 /* ---------- bulle d'aperçu : pendant la visite, une bulle s'ouvre à côté de la ville avec quelques photos ---------- */
 const Tip = {
   m: null, l: null, tok: 0,
+  /* uniquement les photos des étudiants (carrousel) : jamais la photo de couverture ; à défaut, les vignettes de leurs vidéos */
   photos(l, n) {
-    const out = [], seen = {}; const add = u => { if (u && !seen[u] && out.length < n) { seen[u] = 1; out.push(u); } };
-    if (l.cover && l.cover.url) add(l.cover.url);
+    const out = [], seen = {}; if (l.cover && l.cover.url) seen[l.cover.url] = 1;
+    const add = u => { if (u && !seen[u] && out.length < n) { seen[u] = 1; out.push(u); } };
     photosOf(l).forEach(p => add(p.url));
-    videosOf(l).forEach(v => { if (v.poster) add(v.poster); });
+    if (!out.length) videosOf(l).forEach(v => { if (v.poster) add(v.poster); });
     return out;
   },
   open(m, l) {
@@ -2684,12 +2727,12 @@ const Tip = {
     Tip.m = m; Tip.l = l; const tok = ++Tip.tok;
     el.classList.add('vis'); document.body.classList.add('tipon'); Tip.place(true); void el.offsetWidth;
     requestAnimationFrame(() => { if (Tip.tok === tok) el.classList.add('on'); });
-    Tip.ct = setTimeout(() => { if (Tip.tok === tok) Tip.close(); }, Math.min(+CFG.tipMs || 5000, 5800));
+    Tip.ct = setTimeout(() => { if (Tip.tok === tok) Tip.close(); }, Math.min(+CFG.tipMs || 5000, Math.max(2000, (+CFG.tourSec || 9) * 1000 - 2200)));
   },
   close(now_) {
     clearTimeout(Tip.ct); const el = $('#tip'); if (!el || !Tip.m) { if (el && now_) el.classList.remove('on', 'vis'); document.body.classList.remove('tipon'); return; }
     const tok = ++Tip.tok; Tip.m = null; Tip.l = null; el.classList.remove('on'); document.body.classList.remove('tipon');
-    if (now_) el.classList.remove('vis'); else setTimeout(() => { if (Tip.tok === tok) el.classList.remove('vis'); }, 420);
+    if (now_) el.classList.remove('vis'); else setTimeout(() => { if (Tip.tok === tok) el.classList.remove('vis'); }, 750);
   },
   /* appelée à chaque image : la bulle suit la ville pendant que le globe bouge */
   place(first) {
@@ -2706,6 +2749,48 @@ const Tip = {
     el.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
   }
 };
+
+/* ---------- placement de la baseline directement sur le globe : on la glisse du doigt ---------- */
+Base.startEdit = function () {
+  Base.edit = true; document.body.classList.add('bedit'); $('#bedit').hidden = false; $('#beG').hidden = false;
+  if (typeof syncSplit === 'function') syncSplit(); Base.apply(); Base.tick();
+};
+Base.endEdit = function () {
+  Base.edit = false; document.body.classList.remove('bedit'); $('#bedit').hidden = true; $('#beG').hidden = true;
+  if (typeof syncSplit === 'function') syncSplit(); Base.apply(); Base.tick(); if (typeof renderAdmin === 'function' && A.open) renderAdmin();
+};
+Base.save = function () { store.set('cfg', CFG); Base.apply(); };
+/* l'alignement change le point d'ancrage : le texte reste où il est à l'écran */
+Base.setAlign = function (al) {
+  const r = $('#baseTxt').getBoundingClientRect(), ap = $('#app').getBoundingClientRect();
+  const x = al === 'left' ? r.left : al === 'right' ? r.right : (r.left + r.right) / 2;
+  const ar = Base.area(); CFG.baseAlign = al; CFG.baseX = Math.round(Math.max(0, Math.min(100, (x - ap.left - ar.x0) / ar.w * 100)) * 10) / 10; Base.save();
+};
+(function () {
+  let drag = null;
+  const el = () => $('#base');
+  document.addEventListener('pointerdown', e => {
+    if (!Base.edit || !e.target.closest || !e.target.closest('#base')) return;
+    const ap = $('#app').getBoundingClientRect(); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, bx: +CFG.baseX, by: +CFG.baseY, w: ap.width, h: ap.height };
+    try { el().setPointerCapture(e.pointerId); } catch (er) { } e.preventDefault(); touchAct();
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    let x = drag.bx + (e.clientX - drag.x) / drag.w * 100, y = drag.by + (e.clientY - drag.y) / drag.h * 100;
+    x = Math.max(0, Math.min(100, x)); y = Math.max(0, Math.min(100, y));
+    const cx = Math.abs(x - 50) < 1.6, cy = Math.abs(y - 50) < 1.6; if (cx) x = 50; if (cy) y = 50;
+    $('#beV').classList.toggle('on', cx); $('#beH').classList.toggle('on', cy);
+    CFG.baseX = Math.round(x * 10) / 10; CFG.baseY = Math.round(y * 10) / 10; Base.apply();
+  });
+  const up = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; $('#beV').classList.remove('on'); $('#beH').classList.remove('on'); store.set('cfg', CFG); };
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-be]'); if (!b) return; const k = b.dataset.be;
+    if (k === 'done') Base.endEdit();
+    else if (k === 'center') { CFG.baseX = 50; if (CFG.baseAlign !== 'center') CFG.baseAlign = 'center'; Base.save(); }
+    else { CFG.baseSize = Math.max(16, Math.min(160, (+CFG.baseSize) + (k === 'bigger' ? 4 : -4))); Base.save(); }
+  });
+})();
 
 /* =====================================================================
    ESPACE ÉQUIPE (code d'accès) — trois pages séparées :
@@ -2803,7 +2888,7 @@ const SET_SECTIONS = {
   source: { t: 'Source des données', c: '#ff9f0a', i: '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17.2 8.6 4.5 4.5 0 0 1 17.5 18z"/>', sum: () => SRC.on ? ('Google Sheet · ' + srcAgo()) : 'Désactivée (données de cet appareil)', v: () => sSource() },
   interface: { t: 'Interface', c: '#5e5ce6', i: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', sum: () => `Logo, boutons ${CFG.hideUi ? 'invisibles' : 'visibles'}, inactivité`, v: () => sInterface() },
   globe: { t: 'Globe', c: '#32ade6', i: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>', sum: () => `${(GLOBE_THEMES[CFG.globeTheme] || { label: 'Personnalisé' }).label} · fond ${{ bleu: 'bleu', nuit: 'nuit', sombre: 'très sombre', noir: 'noir' }[CFG.bg] || ''}`, v: () => sGlobe() },
-  baseline: { t: 'Baseline et bulles', c: '#ff375f', i: '<path d="M4 7h16M4 12h10"/><path d="M4 17h7"/><circle cx="18" cy="17" r="2.2"/>', sum: () => `Baseline ${{ off: 'masquée', on: 'toujours visible', pulse: `${CFG.baseFor} s toutes les ${CFG.baseEvery} s` }[CFG.baseMode] || 'masquée'} · bulles ${CFG.tip ? 'activées' : 'désactivées'}`, v: () => sBaseline() },
+  baseline: { t: 'Baseline', c: '#ff375f', i: '<path d="M4 7h16M4 12h10"/><path d="M4 17h7"/><circle cx="18" cy="17" r="2.2"/>', sum: () => `Baseline ${{ off: 'masquée', on: 'toujours visible', pulse: `${CFG.baseFor} s toutes les ${CFG.baseEvery} s` }[CFG.baseMode] || 'masquée'}`, v: () => sBaseline() },
   affichage: { t: 'Affichage', c: '#30d158', i: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>', sum: () => 'Effets visuels : ' + ({ auto: 'automatique', full: 'complets', lite: 'allégés' }[CFG.fx] || 'automatique'), v: () => sAffichage() }
 };
 function secRow(k) {
@@ -2898,6 +2983,14 @@ function sGlobe() {
       ${srow('Regrouper les villes proches', 'Madrid et Barcelone sous une seule étiquette.', 'clusterOn')}
       ${srow('Animation douce des marqueurs', '', 'breathe')}
     </div>
+    ${CFG.tour ? `<div class="gl">VISITE DES VILLES</div>
+    <div class="group">
+      ${grow('Ordre des villes', '« Parcours » : toujours la ville la plus proche non visitée.', seg('tourOrder', [['liste', 'Ordre de la liste'], ['proche', 'Parcours géographique'], ['alea', 'Aléatoire']], CFG.tourOrder))}
+      ${grow('Temps par ville', '', seg('tourSec', [[6, '6 s'], [9, '9 s'], [12, '12 s'], [15, '15 s'], [20, '20 s']], CFG.tourSec))}
+      ${srow('Bulle de photos à côté de la ville', 'Montre les photos des étudiants ; un toucher ouvre la fiche.', 'tip')}
+      ${CFG.tip ? grow('Nombre de photos dans la bulle', '', seg('tipN', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], CFG.tipN)) : ''}
+      ${CFG.tip ? grow('Durée de la bulle', '', seg('tipMs', [[3000, '3 s'], [4000, '4 s'], [5000, '5 s'], [6000, '6 s'], [8000, '8 s']], CFG.tipMs)) : ''}
+    </div>` : ''}
     <div class="btnrow"><button class="btn ghost" data-act="globeReset" data-confirm="1">Réinitialiser le globe</button></div>`;
 }
 
@@ -2916,10 +3009,9 @@ function sBaseline() {
     </div>
     <div class="gl">EMPLACEMENT</div>
     <div class="group">
-      ${grow('Position', 'Points de départ ; affinez ensuite avec les curseurs.', seg('basePos', [['hg', 'Haut gauche'], ['hc', 'Haut centre'], ['hd', 'Haut droite'], ['mc', 'Centre'], ['bg', 'Bas gauche'], ['bc', 'Bas centre'], ['bd', 'Bas droite']], CFG.basePos))}
-      ${rg(['baseX', 'Position horizontale'], 0, 100, 1, CFG.baseX, ' %')}
-      ${rg(['baseY', 'Position verticale'], 0, 100, 1, CFG.baseY, ' %')}
-      ${grow('Alignement du texte', 'Le texte se cale à gauche, au centre ou à droite du point choisi.', seg('baseAlign', [['left', 'Gauche'], ['center', 'Centré'], ['right', 'Droite']], CFG.baseAlign))}
+      <div class="grow col"><div class="t">Position</div><div class="s">Le réglage se fait directement sur le globe : la baseline devient déplaçable au doigt, avec des repères pour la centrer.</div>
+        <div class="btnrow" style="margin-top:calc(2 * var(--px))"><button class="btn primary" data-act="baseEdit">Placer la baseline sur le globe</button></div></div>
+      ${grow('Alignement du texte', 'Le texte reste en place à l’écran ; seul son point d’accroche change.', `<div class="seg">${[['left', 'Gauche'], ['center', 'Centré'], ['right', 'Droite']].map(o => `<button data-bal="${o[0]}" class="${CFG.baseAlign === o[0] ? 'on' : ''}">${o[1]}</button>`).join('')}</div>`)}
     </div>
     <div class="gl">STYLE</div>
     <div class="group">
@@ -2932,18 +3024,12 @@ function sBaseline() {
       ${srow('Ombre portée', 'Améliore la lisibilité sur les zones claires du globe.', 'baseShadow')}
       ${grow('Animation d’apparition', '', seg('baseAnim', [['fade', 'Fondu'], ['rise', 'Montée'], ['blur', 'Flou'], ['zoom', 'Zoom']], CFG.baseAnim))}
     </div>
-    <div class="gl">BULLES D’APERÇU (MODE VISITE)</div>
-    <div class="group">
-      ${srow('Bulle de photos à côté de la ville', 'Pendant la visite, une bulle montre quelques photos ; un toucher ouvre la fiche.', 'tip')}
-      ${grow('Nombre de photos', '', seg('tipN', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], CFG.tipN))}
-      ${grow('Durée d’affichage', '', seg('tipMs', [[3000, '3 s'], [4000, '4 s'], [5000, '5 s'], [5800, '6 s']], CFG.tipMs))}
-    </div>
     <div class="btnrow"><button class="btn ghost" data-act="baseReset" data-confirm="1">Réinitialiser la baseline</button></div>`;
 }
 
 /* ---------- aperçu en direct : le globe reste visible à côté des réglages ---------- */
 function syncSplit() {
-  const want = !!A.open && A.page === 'settings' && (A.stab === 'globe' || A.stab === 'baseline') && !A.sub;
+  const want = !!A.open && A.page === 'settings' && (A.stab === 'globe' || A.stab === 'baseline') && !A.sub && !(typeof Base !== 'undefined' && Base.edit);
   if (want === !!A.split) return;
   A.split = want; document.body.classList.toggle('split', want);
   if (!G.ready) return;
@@ -3588,6 +3674,7 @@ async function onAct(b) {
     case 'srcCrop': openCardCrop(b.dataset.mid); break;
     case 'srcSync': { const st = await Sync.run({ manual: true, force: true }); refreshSourceUi(); if (st) toast(st.ok ? st.msg : 'Échec : ' + st.msg, 4200); if ($('#aBody') && A.page === 'data') renderAdmin(); break; }
     case 'srcTest': { A.srcRep = [{ ok: null, t: 'Test en cours…' }]; refreshSourceUi(); const lines = []; await Sync.test(l => { lines.push(l); A.srcRep = lines.concat([{ ok: null, t: 'Vérification…' }]); refreshSourceUi(); }); A.srcRep = lines; refreshSourceUi(); break; }
+    case 'baseEdit': Base.startEdit(); break;
     case 'baseReset': Object.assign(CFG, BASE_DEFAULTS); saveCfg(); renderAdmin(); toast('Baseline réinitialisée'); break;
     case 'globeReset': Object.assign(CFG, GLOBE_DEFAULTS, { spin: 'normal', labels: 'text', breathe: true }); saveCfg(); renderAdmin(); toast('Globe réinitialisé'); break;
 
@@ -3663,6 +3750,7 @@ function initAdmin() {
     if (ci) { const it = A.cp.items[+ci.dataset.ci]; A.draft.cover = { url: it.url, credit: it.credit, legende: '' }; A.cp = null; if (!A.isNew) commitDraft(); const st = body.scrollTop; renderAdmin(); body.scrollTop = st; toast('Photo principale choisie'); return; }
     const fr = e.target.closest('[data-fr]');
     if (fr) { (async () => { const f = A.frames.list[+fr.dataset.fr]; try { const key = `_local/${uid('t')}.jpg`; await putLocal(key, f.blob, 'image/jpeg'); A.md.poster = key; A.frames = null; renderAdmin(); toast('Vignette choisie'); } catch (er) { toast('Enregistrement impossible'); } })(); return; }
+    const bal = e.target.closest('[data-bal]'); if (bal) { Base.setAlign(bal.dataset.bal); renderAdmin(); return; }
     const sg = e.target.closest('[data-set]');
     if (sg) {
       const k = sg.dataset.set; let v = sg.dataset.val;
@@ -3677,8 +3765,7 @@ function initAdmin() {
       if (k === 'stab') { A.stab = v; A.page = 'settings'; renderAdmin(true); return; }
       if (k === 'decor') { Object.assign(CFG, { sobre: { stars: 'off', atmo: 'off' }, normal: { stars: 'normal', atmo: 'doux' }, riche: { stars: 'beaucoup', atmo: 'fort' } }[v]); saveCfg(); renderAdmin(); return; }
       if (k === 'gsize') { Object.assign(CFG, { s: { dots: 'fin', markerSize: 's', lblSize: 's' }, m: { dots: 'normal', markerSize: 'm', lblSize: 'm' }, l: { dots: 'gros', markerSize: 'l', lblSize: 'l' } }[v]); saveCfg(); renderAdmin(); if (G.ready) requestAnimationFrame(() => G.remeasure()); return; }
-      if (k === 'basePos' && BASE_POS[v]) { CFG.basePos = v; CFG.baseX = BASE_POS[v][0]; CFG.baseY = BASE_POS[v][1]; CFG.baseAlign = BASE_POS[v][2]; saveCfg(); renderAdmin(); return; }
-      if (k === 'baseX' || k === 'baseY') CFG.basePos = 'perso';
+      if (k === 'tourOrder' || k === 'tourSec') { S.tourBag = null; S.tourSeen = null; S.tourT = 0; }
       if (k === 'rest') { if (v === 'visite') { CFG.tour = true; if (CFG.spin === 'off') CFG.spin = 'normal'; } else { CFG.tour = false; CFG.spin = v; } saveCfg(); if (G.ready && S.mode === 'settings') G.spin = !CFG.tour && CFG.spin !== 'off'; S.tourT = 0; renderAdmin(); return; }
       if (k === 'globeTheme' && GLOBE_THEMES[v]) { const th = GLOBE_THEMES[v]; Object.assign(CFG, { globeTheme: v, landColor: th.landColor, hiColor: th.hiColor, oceanColor: th.oceanColor, markerColor: th.markerColor }); saveCfg(); renderAdmin(); return; }
       if (k === 'mRatio') { A.md.ratio = v === 'land' ? 1.7778 : v === 'port' ? 0.5625 : 0; renderAdmin(); return; }
@@ -3696,7 +3783,7 @@ function initAdmin() {
   body.addEventListener('input', e => {
     touchAct();
     if (e.target.id === 'bText') { CFG.baseText = e.target.value; store.set('cfg', CFG); Base.apply(); return; }
-    if (e.target.dataset && e.target.dataset.rg) { const k = e.target.dataset.rg; CFG[k] = +e.target.value; if (k === 'baseX' || k === 'baseY') CFG.basePos = 'perso'; store.set('cfg', CFG); Base.apply(); const o = body.querySelector('[data-rgv="' + k + '"]'); if (o) o.textContent = e.target.value + (e.target.dataset.unit || ''); return; }
+    if (e.target.dataset && e.target.dataset.rg) { const k = e.target.dataset.rg; CFG[k] = +e.target.value; store.set('cfg', CFG); Base.apply(); const o = body.querySelector('[data-rgv="' + k + '"]'); if (o) o.textContent = e.target.value + (e.target.dataset.unit || ''); return; }
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
     if (A.sub === 'dest') { setPath(A.draft, f, e.target.value); if (f === 'cover.url' && !e.target.value) A.draft.cover = null; }
     else if (A.sub === 'etu') { setPath(A.ed, f, e.target.value); if (f === 'prenom') { const av = $('.av'); if (av && !A.ed.photo) av.textContent = initials(e.target.value); } }
